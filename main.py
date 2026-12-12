@@ -1,16 +1,18 @@
-
+import random
 print("Welcome to My text-based RPG game!\n")
 print("The game will be played via choices (1) or (2) after a question you must write 1 or 2 anything else will take you through choice one\n")
-backstoryornah=("Would You like the back story or not?")
-if backstoryornah != "1" or backstoryornah !="2":
+backstoryornah=input("Would You like the back story (1) or not (2)? ")
+backstoryornah = str(backstoryornah)
+if backstoryornah != "1" and backstoryornah !="2":
     backstoryornah="1"
+
 if backstoryornah == "1":
 
     print("Context: You wake up after a normal day, but for some reason you are on a random island you have never seen before.\n")
     print("You get out of a random bed and must dedcide where to go first")
     bathorclosed=input("Go to the Bathroom (1) or the closed door(2)?\n")
 
-    if bathorclosed != "1" or  bathorclosed != "2":
+    if bathorclosed != "1" and  bathorclosed != "2":
         bathorclosed ="1"
     if bathorclosed == "1":
         print("You enter the bathroom there is nothing unusual, you also use the bathroom and go back to the closed door")
@@ -21,7 +23,7 @@ if backstoryornah == "1":
     #var=input("(1) (2)")
     print("You try the dorknob, and it opens into a dark hallway, the visibility is very low and you cannot see much. This is odd, you think, as you woke up to daylight and the window behind you shows the suns reflection from the ocean.\n")
     hallwayorwindow = input("You now have a choice if you would like to go through hallway (1) or jump out via the window(2)")
-    if hallwayorwindow != "1" or hallwayorwindow != "2":
+    if hallwayorwindow != "1" and hallwayorwindow != "2":
         hallwayorwindow = "1"
     if hallwayorwindow == "1":
         print("You explore through the dark hallway, cautious of any individuals, you walk through the dark hallway and at the end you feel a door.\n")
@@ -32,7 +34,7 @@ if backstoryornah == "1":
         print("This is not good news for you, however, as you are a teenager and want your normal life back, and this bizarre island means you are ridiculously far from home!\n")
     print("Behind you, you hear footsteps and someone yelling at you. This leaves you with another choice!\n")
     runortalk=input("Do you try to outrun the person behind you (1) or attempt to talk to the person (2).")
-    if runortalk != "1" or runortalk != "2":
+    if runortalk != "1" and runortalk != "2":
         runortalk = "1"
     if runortalk == "1":
         print("You run as fast and as far as you can, the person behind you also starts running after you!\n")
@@ -49,7 +51,7 @@ if backstoryornah == "1":
     print("They also turn on the TV and it opens to a news broadcast.\n")
     print("As you watch the TV you see a map and your current location. For some reason it shows that you are in the MALDIVES!!\n")
     whotocall=input("You see a phone, do you want to call your family (1) or emergency services(2)\n")
-    if whotocall != "1" or whotocall != "2":
+    if whotocall != "1" and whotocall != "2":
         whotocall="1"
     if whotocall == "1":
         print("You call your family. The phone rings for a while and someone picks up!\n")
@@ -64,7 +66,7 @@ if backstoryornah == "1":
     print("They tell you that they will send a police officer to you, so you should just wait.\n")
     print ("The person you were with comes into the room and looks agitated with you and asks who you were on the phone with.\n")
     calltruthorlie=input("Do you lie to this individual and tell them that you were just playing with it (1) or continue to trust them and tell them that you were calling emergency services(2)\n")
-    if calltruthorlie != "1" or calltruthorlie != "2":
+    if calltruthorlie != "1" and calltruthorlie != "2":
         calltruthorlie="1"
     if calltruthorlie == "1":
         print("You lie to the individual and tell them you were just playing with it. They become skeptical of you and act very weird around you\n")
@@ -76,7 +78,7 @@ if backstoryornah == "1":
     print("You continue to watch TV and wait until someone comes to the house\n")
     print("After a while of waiting a cop car pulls up to the house and the person you were with starts hiding and signals you to hide with them.\n")
     hideorcops=input("Do you hide with the random person(1) or go to the police (2).\n")
-    if hideorcops != "1" or hideorcops != "2":
+    if hideorcops != "1" and hideorcops != "2":
         hideorcops="1"
     if hideorcops=="1":
         print("You go with the random person you just met this morning and hide with them. You try to signal why they are hiding but they are way to scared to help you or pay attention to you.\n")
@@ -95,6 +97,45 @@ if backstoryornah == "1":
     print("The Maldives used to be such a nice place to live and a key place for vacations but now it is one of the most feared.\n")
     print("They tell you that you must go to the embassy of your country by yourself as the police need to deal with the increase of crime\n")
 
+if backstoryornah == "2":
+    print('Hi \n')
+
+def playerstats(s):
+     health = 100
+     attack = 10
+     agility = 15
+     if s == "show stats":
+         playerdata=[f"health",f"attack",f"agility"]
+         #print(f"Your stats are the following\n Health: {health} Attack: {attack} Agility: {agility}")
+         #0 should bring health
+         #1 should bring attack power
+         #2 should bring agility power
+         return playerdata
+
+def monster(x):
+    monster_list = ['Goblin', 'Mali Monkey', 'Germhood', 'Dreamteeth', 'Vampire Alligator', 'Terrtooth', 'Voodoohag', 'Helltalon', 'Titanic Jackal', 'Barren Hag' ]
+    if x == "fight":
+        randomnumformonster=random.randint(0,9)
+        current_monster = monster_list[randomnumformonster]
+        health = random.randint(1,45)
+        attack = random.randint(15,35)
+        thismonster=[f"{current_monster}",f"{health}", f"{attack}"]
+        # 0 should bring the monster name 
+        # 1 should bring health 
+        # 2 should bring the attack
+    
+        #print(f"The monster you have encountered is a {current_monster}\n It's stats are the following Health: {health} attack: {attack}")
+        return thismonster
+def fightingloop(g):
+    playerdata=playerstats("show stats")
+    monsterdata=monster("fight")
+    print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
+    print(f"The monster you have encountered a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
+    input("Would you like to fight or run?")
+
+
+
+
 print("BACKSTORY IS NOW COMPLETE\n")
 print("Now for the RPG main parts, You will have some key decisions and you will also have to fight some monsters.")
 print("Your goal is to find an embassy in the Maldives to find your home country")
@@ -105,3 +146,6 @@ if rightorleftsplitend == "1":
     print("Nice! you have decided the right path.")
 if rightorleftsplitend == "2":
     print("Interesting... you have decided to take the left path.")
+print("You encounter your first monster, take into account your player stats.")
+playerstats("show stats")
+monster("fight")

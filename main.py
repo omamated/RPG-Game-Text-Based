@@ -98,14 +98,14 @@ if backstoryornah == "1":
     print("They tell you that you must go to the embassy of your country by yourself as the police need to deal with the increase of crime\n")
 
 if backstoryornah == "2":
-    print('Hi \n')
+    print('\n')
 
 def playerstats(s):
      health = 100
      attack = 10
      agility = 15
      if s == "show stats":
-         playerdata=[f"health",f"attack",f"agility"]
+         playerdata=[f"{health}",f"{attack}",f"{agility}"]
          #print(f"Your stats are the following\n Health: {health} Attack: {attack} Agility: {agility}")
          #0 should bring health
          #1 should bring attack power
@@ -127,16 +127,42 @@ def monster(x):
         #print(f"The monster you have encountered is a {current_monster}\n It's stats are the following Health: {health} attack: {attack}")
         return thismonster
 def fightingloop(g):
-    playerdata=playerstats("show stats")
-    monsterdata=monster("fight")
-    print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
-    print(f"The monster you have encountered a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
-    input("Would you like to fight or run?")
+    if g == "start fight":
+        playerdata=playerstats("show stats")
+        monsterdata=monster("fight")
+        print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
+        print(f"The monster you have encountered is a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
+        fightorrunmonster=input("Would you like to fight (1) or run(2)? ")
+        if fightorrunmonster != "1" and fightorrunmonster != "2":
+            fightorrunmonster="1"
+        if fightorrunmonster == "2":
+            runningchance=int(playerdata[2])
+            yeschance=float(runningchance)
+            runningchance=runningchance/50
+            yesornorun=['yes','no']
+            yeschance=1-runningchance
+            yeschance=float(yeschance)
+            yeschance=yeschance*10
+            runningchance=runningchance*10
+            #print(yeschance)
+            #print(runningchance)
+            #had to swap yeschance and runningchance below because for some reason it flips odds I think it has to do with my one minus theory.
+            willyoubeabletorun=random.choices(yesornorun, [runningchance,yeschance], k=1)
+            willyoubeabletorun=str(willyoubeabletorun)
+            willyoubeabletorun=willyoubeabletorun.strip("[]''")
+
+            if willyoubeabletorun == "yes":
+                print("You narrowly run away, consider getting your agility higher to have better chances when running away.")
+            if willyoubeabletorun == "no":
+                print("You are unable to run away, it appears you have to fight\n consider getting a higher agility")
+        if fightorrunmonster == "1":
+            print(f"You now have to fight the {monsterdata[0]}!")
+
+    
 
 
 
 
-print("BACKSTORY IS NOW COMPLETE\n")
 print("Now for the RPG main parts, You will have some key decisions and you will also have to fight some monsters.")
 print("Your goal is to find an embassy in the Maldives to find your home country")
 rightorleftsplitend = input("The path you were left on has a split end, would you like to go right(1) or left(2)")
@@ -147,5 +173,4 @@ if rightorleftsplitend == "1":
 if rightorleftsplitend == "2":
     print("Interesting... you have decided to take the left path.")
 print("You encounter your first monster, take into account your player stats.")
-playerstats("show stats")
-monster("fight")
+fightingloop("start fight")

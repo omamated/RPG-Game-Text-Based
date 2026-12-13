@@ -157,6 +157,24 @@ def fightingloop(g):
                 print("You are unable to run away, it appears you have to fight\n consider getting a higher agility")
         if fightorrunmonster == "1":
             print(f"You now have to fight the {monsterdata[0]}!")
+            monsterhealth = monsterdata[1]
+            monsterattack = monsterdata[2]
+            monstername= monsterdata[0]
+            playerhealth = playerdata[0]
+            playerattack = playerdata[1]
+            while monsterhealth != 0:
+                print(f"Your health is {playerhealth}, the {monstername} currently has {monsterhealth} health points.\n")
+                fightorheal=input(f"Would you like to heal for 5 hp (capping at 100) (1) or attack the {monstername} for {playerattack} (2)")
+                if fightorheal == "1":
+                    if playerhealth != 100:
+                        if playerhealth == 96 or playerhealth == 97 or playerhealth == 98 or playerhealth == 99:
+                            playerhealth = 100
+                        else:
+                            playerhealth = playerhealth + 5
+                    if playerhealth == 100:
+                        print("You already have 100 HP!!!")
+                print(f"The monster attacks you, your health is now {playerhealth.}")
+
 
     
 

@@ -104,23 +104,29 @@ health = 100
 attack = 10
 agility = 15
 def playerstats(s):
-
-     if s == "show stats":
+    global health
+    global attack 
+    global agility
+    if s == "show stats":
          playerdata=[f"{health}",f"{attack}",f"{agility}"]
          #print(f"Your stats are the following\n Health: {health} Attack: {attack} Agility: {agility}")
          #0 should bring health
          #1 should bring attack power
          #2 should bring agility power
          return playerdata
+    if s == "addtoagility":
+         agility = agility + 5
+    if s == "addtoattack":
+         attack = attack + 5
 
 def monster(x):
     monster_list = ['Goblin', 'Mali Monkey', 'Germhood', 'Dreamteeth', 'Vampire Alligator', 'Terrtooth', 'Voodoohag', 'Helltalon', 'Titanic Jackal', 'Barren Hag' ]
     if x == "fight":
         randomnumformonster=random.randint(0,9)
         current_monster = monster_list[randomnumformonster]
-        health = random.randint(1,45)
-        attack = random.randint(5,25)
-        thismonster=[f"{current_monster}",f"{health}", f"{attack}"]
+        monsterhealth = random.randint(1,45)
+        monsterattack = random.randint(5,25)
+        thismonster=[f"{current_monster}",f"{monsterhealth}", f"{monsterattack}"]
         # 0 should bring the monster name 
         # 1 should bring health 
         # 2 should bring the attack
@@ -160,6 +166,7 @@ def fightingloop(g):
                 print("You narrowly run away, consider getting your agility higher to have better chances when running away.")
             if willyoubeabletorun == "no":
                 print("You are unable to run away, it appears you have to fight\n consider getting a higher agility")
+                fightorrunmonster="1"
         if fightorrunmonster == "1":
             print(f"You now have to fight the {monsterdata[0]}!")
             monsterhealth = monsterdata[1]
@@ -199,7 +206,21 @@ def fightingloop(g):
                 playerhealth = playerhealth - monsterattack
                 print(f"The {monstername} attacks you, your health is now {playerhealth}.")
             print(f"You have defeated the {monstername}, Nice job!")
-                
+            agilityorattack=input("You will gain 5 points toward whichever aspect you choose, Agility (1) or Attack power(2)?")
+            if agilityorattack != "1" and agilityorattack != "2":
+                agilityorattack="1"
+            if agilityorattack == "1":
+                playerstats("addtoagility")
+                playerstats("show stats")
+                print(f"Your 5 points toward agility have been added.")
+            if agilityorattack == "2":
+                playerstats("addtoattack")
+                playerstats("show stats")
+                print(f"Your 5 points toward attack have been added.")
+            print("Your health will recover by the next fight!")
+
+               
+            
 
 
     
@@ -216,5 +237,17 @@ if rightorleftsplitend == "1":
     print("Nice! you have decided the right path.")
 if rightorleftsplitend == "2":
     print("Interesting... you have decided to take the left path.")
-print("You encounter your first monster, take into account your player stats.")
+print("You encounter your first monster, take into account your player stats and the monster's stats.")
 fightingloop("start fight")
+print("You are now left with a predicimant, as it is now night time.")
+nighttimewhattodo=input("You are left with two options, take shelter in a nearby cave (1) or try to survive in the forest you have wandered into (2).\n")
+if nighttimewhattodo != "1" and nighttimewhattodo != "2":
+    nighttimewhattodo="1"
+if nighttimewhattodo == "1":
+    print("You enter the dark cave and try to make yourself comfortable ")
+    print(" As you try to find a good sleeping spot, you come across a monster")
+    fightingloop("start fight")
+    print("Well that was a tough fight.")
+    print("You find the perfect spot to go to sleep and make a fire.")
+    makeafireornot=input("Do you want to light a fire and then go to sleep (1) or silently go to sleep in the cold (2)")
+

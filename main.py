@@ -100,10 +100,11 @@ if backstoryornah == "1":
 if backstoryornah == "2":
     print('\n')
 
+health = 100
+attack = 10
+agility = 15
 def playerstats(s):
-     health = 100
-     attack = 10
-     agility = 15
+
      if s == "show stats":
          playerdata=[f"{health}",f"{attack}",f"{agility}"]
          #print(f"Your stats are the following\n Health: {health} Attack: {attack} Agility: {agility}")
@@ -118,7 +119,7 @@ def monster(x):
         randomnumformonster=random.randint(0,9)
         current_monster = monster_list[randomnumformonster]
         health = random.randint(1,45)
-        attack = random.randint(15,35)
+        attack = random.randint(5,25)
         thismonster=[f"{current_monster}",f"{health}", f"{attack}"]
         # 0 should bring the monster name 
         # 1 should bring health 
@@ -128,10 +129,13 @@ def monster(x):
         return thismonster
 def fightingloop(g):
     if g == "start fight":
+        #pull monster and player datasheets
         playerdata=playerstats("show stats")
         monsterdata=monster("fight")
+        #tell them what they are getting into 
         print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
         print(f"The monster you have encountered is a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
+        #ask them if they would want to try to run
         fightorrunmonster=input("Would you like to fight (1) or run(2)? ")
         if fightorrunmonster != "1" and fightorrunmonster != "2":
             fightorrunmonster="1"
@@ -144,6 +148,7 @@ def fightingloop(g):
             yeschance=float(yeschance)
             yeschance=yeschance*10
             runningchance=runningchance*10
+            #I took account of the agility when deciding if they are able to run or not 
             #print(yeschance)
             #print(runningchance)
             #had to swap yeschance and runningchance below because for some reason it flips odds I think it has to do with my one minus theory.
@@ -158,12 +163,25 @@ def fightingloop(g):
         if fightorrunmonster == "1":
             print(f"You now have to fight the {monsterdata[0]}!")
             monsterhealth = monsterdata[1]
+            monsterhealth = int(monsterhealth)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
             monsterattack = monsterdata[2]
+            monsterattack = int(monsterattack)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
             monstername= monsterdata[0]
             playerhealth = playerdata[0]
+            playerhealth=int(playerhealth)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
             playerattack = playerdata[1]
+            playerattack = int(playerattack)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
             while monsterhealth != 0:
-                print(f"Your health is {playerhealth}, the {monstername} currently has {monsterhealth} health points.\n")
+                if playerhealth == 0 or playerhealth < 0:
+                    print(f"You have died while fighting against the {monstername}\n")
+                    print("GAME OVER, Consider playing again!")
+
+                
+                print(f"Your health is {playerhealth}, the {monstername} currently has {monsterhealth} health points and does {monsterattack} damage.\n")
                 fightorheal=input(f"Would you like to heal for 5 hp (capping at 100) (1) or attack the {monstername} for {playerattack} (2)")
                 if fightorheal == "1":
                     if playerhealth != 100:
@@ -173,7 +191,15 @@ def fightingloop(g):
                             playerhealth = playerhealth + 5
                     if playerhealth == 100:
                         print("You already have 100 HP!!!")
-                print(f"The monster attacks you, your health is now {playerhealth.}")
+                if fightorheal == "2":
+                    monsterhealth = monsterhealth - playerattack
+                    if monsterhealth == 0 or monsterhealth < 0:
+                        break
+                    print(f"You attack the {monstername} for {playerattack}, the {monstername}'s health is now {monsterhealth}")    
+                playerhealth = playerhealth - monsterattack
+                print(f"The {monstername} attacks you, your health is now {playerhealth}.")
+            print(f"You have defeated the {monstername}, Nice job!")
+                
 
 
     
@@ -184,7 +210,7 @@ def fightingloop(g):
 print("Now for the RPG main parts, You will have some key decisions and you will also have to fight some monsters.")
 print("Your goal is to find an embassy in the Maldives to find your home country")
 rightorleftsplitend = input("The path you were left on has a split end, would you like to go right(1) or left(2)")
-if rightorleftsplitend != "1" or rightorleftsplitend != "2":
+if rightorleftsplitend != "1" and rightorleftsplitend != "2":
     rightorleftsplitend = "1"
 if rightorleftsplitend == "1":
     print("Nice! you have decided the right path.")

@@ -1,4 +1,21 @@
 import random
+import time
+from playsound import playsound
+
+
+
+
+musicfile="music/lofi-music.mp3"
+
+#playsound(musicfile, False)
+
+numofloops=50
+for _ in range(numofloops):
+    playsound(musicfile,False)
+    time.sleep(1)
+
+
+
 print("Welcome to My text-based RPG game!\n")
 print("The game will be played via choices (1) or (2) after a question you must write 1 or 2 anything else will take you through choice one\n")
 backstoryornah=input("Would You like the back story (1) or not (2)? ")
@@ -186,6 +203,7 @@ def fightingloop(g):
                 if playerhealth == 0 or playerhealth < 0:
                     print(f"You have died while fighting against the {monstername}\n")
                     print("GAME OVER, Consider playing again!")
+                    exit()
 
                 
                 print(f"Your health is {playerhealth}, the {monstername} currently has {monsterhealth} health points and does {monsterattack} damage.\n")
@@ -229,7 +247,7 @@ def fightingloop(g):
 
 
 print("Now for the RPG main parts, You will have some key decisions and you will also have to fight some monsters.")
-print("Your goal is to find an embassy in the Maldives to find your home country")
+print("Your goal is to find an embassy (so you can talk to a person who can help you) in the Maldives to find your home country")
 rightorleftsplitend = input("The path you were left on has a split end, would you like to go right(1) or left(2)")
 if rightorleftsplitend != "1" and rightorleftsplitend != "2":
     rightorleftsplitend = "1"
@@ -248,6 +266,48 @@ if nighttimewhattodo == "1":
     print(" As you try to find a good sleeping spot, you come across a monster")
     fightingloop("start fight")
     print("Well that was a tough fight.")
-    print("You find the perfect spot to go to sleep and make a fire.")
+    print("You find the perfect spot to go to sleep and found materials to make a fire.")
     makeafireornot=input("Do you want to light a fire and then go to sleep (1) or silently go to sleep in the cold (2)")
-
+    if makeafireornot!= "1" and makeafireornot != "2":
+        makeafireornot == "1"
+    if makeafireornot == "1":
+        print("You have decided to light the fire")
+        print("You sleep warm and cozy, but you wake up to the sound of growling.")
+        print("It appears that the fire attracted a monster")
+        fightingloop("start fight")
+    if makeafireornot =="2":
+        print("You decide to not light a fire.")
+        print("Although it is cold, you dont have to deal with the chance of monsters being attracted to the fire.")
+if nighttimewhattodo == "2":
+    print("You wander throughout the forest but you can't find a good place to fall asleep.")
+    print("After a while, you decide to just fall asleep on the forest ground.")
+    print("This was not a good decision as a monster found you.")
+    fightingloop("start fight")
+    print("Although that was a tough fight, another monster pops up behind you!")
+    fightingloop("start fight")
+print("After you overcame the tough night, it is now daytime. You can now make some headway looking for the embassy")
+print("You decide to find more civilization.")
+print("As you enter the main city/town that you were in earlier it appears that there is no humans now but rather just monsters.")
+print("As you continue to traverse through the run down town, you have to face a monster")
+fightingloop("start fight")
+print("You manage to make it back to the port where you were earlier. You see one boat with fellow humans, but the embassy is yo you right and appears to have humans in the building.")
+embassyorboat=input("Would you like to go the embassy(1) or join your fellow humans on the boat(2)")
+if embassyorboat!= "1" and embassyorboat != "2":
+    embassyorboat="1"
+if embassyorboat =="1":
+    print("You have chosen to go to the embassy, as you enter the embassy something feels off.")
+    print("You enter the embassy, there is not a single person!!!")
+    print("But rather there is a monster")
+    print("Fighting these monsters really are tiring.")
+    fightingloop('start fight')
+    print("You rush outside to try and catch the boat")
+    print("You just barely miss it and now you are stuck on the island alone and there's no one to help you")
+    print("Game Over!")
+    exit()
+if embassyorboat == "2":
+    print("You run after the boat yelling at the boat")
+    print("The boat slows down and you are just barely able to get on. ")
+    print("You are skeptical of the boat, not sure if you are on a trafficking boat or a boat with genuine individuals.")
+    print("The boat arrives at the closest coast near it, which is India.")
+    print("You are now in India!")
+    print("You now must find an embsasy in India!")

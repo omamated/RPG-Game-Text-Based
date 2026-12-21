@@ -1,23 +1,207 @@
 import random
 import time
-from playsound import playsound
+from just_playback import Playback
+playback = Playback()
+#import playback to use it to play music , I used playback because it was the easiest and simplest to me
 
 
 
 
-musicfile="music/lofi-music.mp3"
+musicfile="music/massobeats - lush (royalty free lofi music).mp3"
+playback.load_file(musicfile)
+#load the music
+playback.play()
+#play it
+playback.loop_at_end(True)
+#loop it for as long as the player plays
 
-#playsound(musicfile, False)
 
-numofloops=50
-for _ in range(numofloops):
-    playsound(musicfile,False)
-    time.sleep(1)
 
+
+
+health = 100
+attack = 10
+agility = 15
+#base stats
+def playerstats(s):
+    global health
+    global attack 
+    global agility
+    #make these stats global bc I was running into errors
+    if s == "show stats":
+         playerdata=[f"{health}",f"{attack}",f"{agility}"]
+         #print(f"Your stats are the following\n Health: {health} Attack: {attack} Agility: {agility}")
+         #0 should bring health
+         #1 should bring attack power
+         #2 should bring agility power
+         return playerdata
+    if s == "addtoagility":
+         agility = agility + 5
+         #if they put their points into agility
+    if s == "addtoattack":
+         attack = attack + 5
+         #if they put their points into attack
+
+def monster(x):
+
+    monster_list = ['Goblin', 'Mali Monkey', 'Germhood', 'Dreamteeth', 'Vampire Alligator', 'Terrtooth', 'Voodoohag', 'Helltalon', 'Titanic Jackal', 'Barren Hag' ]
+    if x == "fight":
+    #normal monster list above ^^^
+        randomnumformonster=random.randint(0,9)
+        #have a random mosnter chosen
+        current_monster = monster_list[randomnumformonster]
+        #This searches the list for the number of the mo0nster
+        monsterhealth = random.randint(1,45)
+        #chooses a random number for their health and attack
+        monsterattack = random.randint(5,25)
+        thismonster=[f"{current_monster}",f"{monsterhealth}", f"{monsterattack}"]
+        # 0 should bring the monster name 
+        # 1 should bring health 
+        # 2 should bring the attack
+    
+        #print(f"The monster you have encountered is a {current_monster}\n It's stats are the following Health: {health} attack: {attack}")
+        return thismonster
+
+
+
+
+def fightingloop(g):
+    if g == "start fight":
+        #pull monster and player datasheets
+        playerdata=playerstats("show stats")
+        monsterdata=monster("fight")
+        #tell them what they are getting into 
+        print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
+        print(f"The monster you have encountered is a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
+        #ask them if they would want to try to run
+        fightorrunmonster=input("Would you like to fight (1) or run(2)? ")
+        if fightorrunmonster != "1" and fightorrunmonster != "2":
+            fightorrunmonster="1"
+        if fightorrunmonster == "2":
+            runningchance=int(playerdata[2])
+
+            yeschance=float(runningchance)
+            runningchance=runningchance/50
+            yesornorun=['yes','no']
+            yeschance=1-runningchance
+            yeschance=float(yeschance)
+            yeschance=yeschance*10
+            runningchance=runningchance*10
+            #make it a chance out of 50 /50 and then multiply by ten (doesnt really make a difference but I did it to make it easier to troubleshoot and so I could view the chances easier/ I didnt really like the decimals)
+            #I took account of the agility when deciding if they are able to run or not 
+            #print(yeschance)
+            #print(runningchance)
+            #had to swap yeschance and runningchance below because for some reason it flips odds I think it has to do with my one minus theory.
+            willyoubeabletorun=random.choices(yesornorun, [runningchance,yeschance], k=1)
+            willyoubeabletorun=str(willyoubeabletorun)
+            #had to strip because earlier it would provide a bracketed answer as we used a list like ['yes']
+            willyoubeabletorun=willyoubeabletorun.strip("[]''")
+
+            if willyoubeabletorun == "yes":
+                #just letting them now they were able to run away
+                print("You narrowly run away, consider getting your agility higher to have better chances when running away.")
+            if willyoubeabletorun == "no":
+                #they were unable to runaway
+                print("You are unable to run away, it appears you have to fight\n consider getting a higher agility")
+                fightorrunmonster="1"
+        if fightorrunmonster == "1":
+            print(f"You now have to fight the {monsterdata[0]}!")
+            monsterhealth = monsterdata[1]
+            monsterhealth = int(monsterhealth)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
+            monsterattack = monsterdata[2]
+            monsterattack = int(monsterattack)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
+            monstername= monsterdata[0]
+            playerhealth = playerdata[0]
+            playerhealth=int(playerhealth)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
+            playerattack = playerdata[1]
+            playerattack = int(playerattack)
+            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
+            while monsterhealth != 0:
+                if playerhealth < 0:
+                    playerhealth = 0
+                if playerhealth == 0 or playerhealth < 0:
+                    print(f"You have died while fighting against the {monstername}\n")
+                    #what happens if they get to 0 or negative health
+                    print("GAME OVER, Consider playing again!")
+                    exit()
+
+                
+                print(f"Your health is {playerhealth}, the {monstername} currently has {monsterhealth} health points and does {monsterattack} damage.\n")
+                #letting them know whats going to happen
+                fightorheal=input(f"Would you like to heal for 5 hp (capping at 100) (1) or attack the {monstername} for {playerattack} (2)")
+                #ask them what they would like to do 
+                if fightorheal == "1":
+                    if playerhealth != 100:
+                        if playerhealth == 96 or playerhealth == 97 or playerhealth == 98 or playerhealth == 99:
+                            playerhealth = 100
+                            #dont want the player to exceed 100 health if they health at 99 or  100 for example 
+                        else:
+                            playerhealth = playerhealth + 5
+                        #heal the player
+                    if playerhealth == 100:
+                        print("You already have 100 HP!!!")
+                        #let them know nothing will happen as they have 100 hp already
+                if fightorheal == "2":
+                    monsterhealth = monsterhealth - playerattack
+                    # keep track of the monsters health when the player attacks the monster
+                    if monsterhealth == 0 or monsterhealth < 0:
+                        break
+                    print(f"You attack the {monstername} for {playerattack}, the {monstername}'s health is now {monsterhealth}")   
+                    #let them know exactly what happened 
+                playerhealth = playerhealth - monsterattack
+                print(f"The {monstername} attacks you, your health is now {playerhealth}.")
+            print(f"You have defeated the {monstername}, Nice job!")
+            #let them know they defeated the mosnter ^^^^
+            agilityorattack=input("You will gain 5 points toward whichever aspect you choose, Agility (1) or Attack power(2)?")
+            if agilityorattack != "1" and agilityorattack != "2":
+                agilityorattack="1"
+            if agilityorattack == "1":
+                playerstats("addtoagility")
+                playerstats("show stats")
+                print(f"Your 5 points toward agility have been added.")
+            if agilityorattack == "2":
+                playerstats("addtoattack")
+                playerstats("show stats")
+                print(f"Your 5 points toward attack have been added.")
+            print("Your health will recover by the next fight!")
+            #add their stats and level them up after each level
+
+
+
+def endlessfighting():
+    whatdifficulty = input("What difficulty would you like, normal (1) or hard (2)")
+    if whatdifficulty != "2" and whatdifficulty != "2":
+        whatdifficulty = "1"
+    if whatdifficulty == "1":
+        print("")
+    if whatdifficulty == "2":
+        #finishh this and make it work
+    endlessfighting = True
+    while endlessfighting == True:
+        fightingloop("start fight")
+            
+
+
+    
 
 
 print("Welcome to My text-based RPG game!\n")
 print("The game will be played via choices (1) or (2) after a question you must write 1 or 2 anything else will take you through choice one\n")
+musicornah = input("Would you like to have music off (1) or on (2), (it is on by default, music by massobeats - lush)")
+if musicornah != "1" and musicornah != "2":
+    musicornah="1"
+if musicornah=="1":
+    playback.stop()
+if musicornah == "2":
+    print("")
+Endlessornormal = input("Would you like to play endless mode (where you will continously fight monsters) (1) or normal mode (beat the main story) (2)")
+if Endlessornormal != "1" and Endlessornormal !="2":
+    Endlessornormal = "1"
+if Endlessornormal == "1":
+    endlessfighting()
 backstoryornah=input("Would You like the back story (1) or not (2)? ")
 backstoryornah = str(backstoryornah)
 if backstoryornah != "1" and backstoryornah !="2":
@@ -117,131 +301,6 @@ if backstoryornah == "1":
 if backstoryornah == "2":
     print('\n')
 
-health = 100
-attack = 10
-agility = 15
-def playerstats(s):
-    global health
-    global attack 
-    global agility
-    if s == "show stats":
-         playerdata=[f"{health}",f"{attack}",f"{agility}"]
-         #print(f"Your stats are the following\n Health: {health} Attack: {attack} Agility: {agility}")
-         #0 should bring health
-         #1 should bring attack power
-         #2 should bring agility power
-         return playerdata
-    if s == "addtoagility":
-         agility = agility + 5
-    if s == "addtoattack":
-         attack = attack + 5
-
-def monster(x):
-    monster_list = ['Goblin', 'Mali Monkey', 'Germhood', 'Dreamteeth', 'Vampire Alligator', 'Terrtooth', 'Voodoohag', 'Helltalon', 'Titanic Jackal', 'Barren Hag' ]
-    if x == "fight":
-        randomnumformonster=random.randint(0,9)
-        current_monster = monster_list[randomnumformonster]
-        monsterhealth = random.randint(1,45)
-        monsterattack = random.randint(5,25)
-        thismonster=[f"{current_monster}",f"{monsterhealth}", f"{monsterattack}"]
-        # 0 should bring the monster name 
-        # 1 should bring health 
-        # 2 should bring the attack
-    
-        #print(f"The monster you have encountered is a {current_monster}\n It's stats are the following Health: {health} attack: {attack}")
-        return thismonster
-def fightingloop(g):
-    if g == "start fight":
-        #pull monster and player datasheets
-        playerdata=playerstats("show stats")
-        monsterdata=monster("fight")
-        #tell them what they are getting into 
-        print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
-        print(f"The monster you have encountered is a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
-        #ask them if they would want to try to run
-        fightorrunmonster=input("Would you like to fight (1) or run(2)? ")
-        if fightorrunmonster != "1" and fightorrunmonster != "2":
-            fightorrunmonster="1"
-        if fightorrunmonster == "2":
-            runningchance=int(playerdata[2])
-            yeschance=float(runningchance)
-            runningchance=runningchance/50
-            yesornorun=['yes','no']
-            yeschance=1-runningchance
-            yeschance=float(yeschance)
-            yeschance=yeschance*10
-            runningchance=runningchance*10
-            #I took account of the agility when deciding if they are able to run or not 
-            #print(yeschance)
-            #print(runningchance)
-            #had to swap yeschance and runningchance below because for some reason it flips odds I think it has to do with my one minus theory.
-            willyoubeabletorun=random.choices(yesornorun, [runningchance,yeschance], k=1)
-            willyoubeabletorun=str(willyoubeabletorun)
-            willyoubeabletorun=willyoubeabletorun.strip("[]''")
-
-            if willyoubeabletorun == "yes":
-                print("You narrowly run away, consider getting your agility higher to have better chances when running away.")
-            if willyoubeabletorun == "no":
-                print("You are unable to run away, it appears you have to fight\n consider getting a higher agility")
-                fightorrunmonster="1"
-        if fightorrunmonster == "1":
-            print(f"You now have to fight the {monsterdata[0]}!")
-            monsterhealth = monsterdata[1]
-            monsterhealth = int(monsterhealth)
-            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
-            monsterattack = monsterdata[2]
-            monsterattack = int(monsterattack)
-            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
-            monstername= monsterdata[0]
-            playerhealth = playerdata[0]
-            playerhealth=int(playerhealth)
-            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
-            playerattack = playerdata[1]
-            playerattack = int(playerattack)
-            #needed to convert to int here so the addition/ subtraction later on with the variables works seamlessly
-            while monsterhealth != 0:
-                if playerhealth == 0 or playerhealth < 0:
-                    print(f"You have died while fighting against the {monstername}\n")
-                    print("GAME OVER, Consider playing again!")
-                    exit()
-
-                
-                print(f"Your health is {playerhealth}, the {monstername} currently has {monsterhealth} health points and does {monsterattack} damage.\n")
-                fightorheal=input(f"Would you like to heal for 5 hp (capping at 100) (1) or attack the {monstername} for {playerattack} (2)")
-                if fightorheal == "1":
-                    if playerhealth != 100:
-                        if playerhealth == 96 or playerhealth == 97 or playerhealth == 98 or playerhealth == 99:
-                            playerhealth = 100
-                        else:
-                            playerhealth = playerhealth + 5
-                    if playerhealth == 100:
-                        print("You already have 100 HP!!!")
-                if fightorheal == "2":
-                    monsterhealth = monsterhealth - playerattack
-                    if monsterhealth == 0 or monsterhealth < 0:
-                        break
-                    print(f"You attack the {monstername} for {playerattack}, the {monstername}'s health is now {monsterhealth}")    
-                playerhealth = playerhealth - monsterattack
-                print(f"The {monstername} attacks you, your health is now {playerhealth}.")
-            print(f"You have defeated the {monstername}, Nice job!")
-            agilityorattack=input("You will gain 5 points toward whichever aspect you choose, Agility (1) or Attack power(2)?")
-            if agilityorattack != "1" and agilityorattack != "2":
-                agilityorattack="1"
-            if agilityorattack == "1":
-                playerstats("addtoagility")
-                playerstats("show stats")
-                print(f"Your 5 points toward agility have been added.")
-            if agilityorattack == "2":
-                playerstats("addtoattack")
-                playerstats("show stats")
-                print(f"Your 5 points toward attack have been added.")
-            print("Your health will recover by the next fight!")
-
-               
-            
-
-
-    
 
 
 
@@ -264,6 +323,7 @@ if nighttimewhattodo != "1" and nighttimewhattodo != "2":
 if nighttimewhattodo == "1":
     print("You enter the dark cave and try to make yourself comfortable ")
     print(" As you try to find a good sleeping spot, you come across a monster")
+    #start a fight as monsters have found them 
     fightingloop("start fight")
     print("Well that was a tough fight.")
     print("You find the perfect spot to go to sleep and found materials to make a fire.")
@@ -311,3 +371,17 @@ if embassyorboat == "2":
     print("The boat arrives at the closest coast near it, which is India.")
     print("You are now in India!")
     print("You now must find an embsasy in India!")
+    print("There appears to not be any monsters in India")
+    print("After a decent time of looking around and talking, you run into the police who help guide you to your embassy")
+    print("You have completed the game!")
+
+#just some story mode stuff above and some key decisions as they will decide what to do 
+endlessornah = input("Would you like to try endless and continue, endless is where you will continously fight monsters? Yes(1) or No (2)")
+if endlessornah != "1" and endlessornah != "2":
+    endlessornah = "1"
+if endlessornah == "1": 
+    print("")
+    endlessfighting()
+if endlessornah == "2":
+    exit()
+#play endless or not (end their game if not )

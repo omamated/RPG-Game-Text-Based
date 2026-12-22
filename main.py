@@ -24,6 +24,9 @@ health = 100
 attack = 10
 agility = 15
 
+
+monstersbeat = 0
+
 runningchanceodds = 50
 #base stats
 def playerstats(s):
@@ -96,8 +99,10 @@ def fightingloop(g):
         monsterdata=monster("fight")
         #tell them what they are getting into 
         global inventory
+        global monstersbeat
         print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
         print(f"Your current inventory is {inventory}")
+        print(f"You have beat {monstersbeat} monsters")
         print(f"The monster you have encountered is a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
         #ask them if they would want to try to run
         fightorrunmonster=input("Would you like to fight (1) or run(2)? ")
@@ -153,6 +158,7 @@ def fightingloop(g):
                     print(f"You have died while fighting against the {monstername}\n")
                     #what happens if they get to 0 or negative health
                     print("GAME OVER, Consider playing again!")
+                    print(f"You beat {monstersbeat}")
                     exit()
 
                 
@@ -186,12 +192,14 @@ def fightingloop(g):
                     inventoryitemchoice= input("Which item from your inventory would you like to choose, respond with (1 for the first item and so on and so on).      ")
                     inventoryitemchoice=int(inventoryitemchoice)
                     inventoryitemchoice = inventoryitemchoice - 1 
+                    #must subtract 1 s in lists the first choice is called by index 0
                     try:
                         actualinventoryitem=inventory[inventoryitemchoice]
                     
                     except IndexError:
                         print("There is no item in this slot, your turn will be skipped!")
                         continue
+                    #if theres an index error thaen they inputted a number that does not fit the list 
                     if actualinventoryitem == "Max Health Potion":
                         playerhealth = 100
                         print(f"Your current health is now {playerhealth}")
@@ -208,27 +216,40 @@ def fightingloop(g):
                         monsterhealth = monsterhealth - 25
                         print(f"The monster's health is now {monsterhealth}")
                         inventory.pop(inventoryitemchoice)
+                    #actuall game theory of what all the potions do and how they are applied 
+
                 playerhealth = playerhealth - monsterattack
                 print(f"The {monstername} attacks you, your health is now {playerhealth}.")
             print(f"You have defeated the {monstername}, Nice job!")
+            monstersbeat = monstersbeat + 1
+            print(f"You have now beat {monstersbeat}")
             #let them know they defeated the mosnter ^^^^
             agilityorattack=input("You will gain 5 points toward whichever aspect you choose, Agility (1) or Attack power(2)?")
             if agilityorattack != "1" and agilityorattack != "2":
                 agilityorattack="1"
+                #set it to 1 as this means they put something that was not correct
             if agilityorattack == "1":
                 playerstats("addtoagility")
                 playerstats("show stats")
                 print(f"Your 5 points toward agility have been added.")
+                #show them their stats and add 5 to agility
             if agilityorattack == "2":
                 playerstats("addtoattack")
                 playerstats("show stats")
                 print(f"Your 5 points toward attack have been added.")
+                #show their stats and add 5 to attack
             print("Your health will recover by the next fight!")
+            #it will heal as I set heaalth =100 in the begginining and in fighting loop we set the variable to another name to have a temporary for while we fight
+            #This is also why we have to call the functions to add to the variables as every variable is not global, it is also easier and organizaed thsi way
             print("A random item has also been added to your inventory!")
+            #give them an item for beating a boss --- should change this so they get it ever level instead because then they will have too many items 
             rewardtoaddtoinventory = ["Strength potion", "Max Health Potion", "Monster Weakness Potion", "Monster Instant Damage"]
+            #give them a random potion and add it to their inventory list viz append() like I said earlier
             rewardtogive=random.choice(rewardtoaddtoinventory)
             inventory.append(f"{rewardtogive}")
-            
+
+            if monstersbeat == 100:
+                print("You beat a 100 monsters wow!")
             #add their stats and level them up after each level
 
 
@@ -452,4 +473,4 @@ if endlessornah == "1":
     endlessfighting()
 if endlessornah == "2":
     exit()
-#play endless or not (end their game if not )
+#play endless or not (end their game if not/they dont wanna play anymore  )

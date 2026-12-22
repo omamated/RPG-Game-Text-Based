@@ -18,10 +18,13 @@ playback.loop_at_end(True)
 
 
 
-
+inventory = ["Max Health Potion"]
+#make the inventory a list, we can find a way to display during fights later and we should be able to store with .append() is it?, it is .append()
 health = 100
 attack = 10
 agility = 15
+
+runningchanceodds = 50
 #base stats
 def playerstats(s):
     global health
@@ -43,17 +46,38 @@ def playerstats(s):
          #if they put their points into attack
 
 def monster(x):
-
+    global runningchanceodds
     monster_list = ['Goblin', 'Mali Monkey', 'Germhood', 'Dreamteeth', 'Vampire Alligator', 'Terrtooth', 'Voodoohag', 'Helltalon', 'Titanic Jackal', 'Barren Hag' ]
+    monsterhealthmin = 1
+    monsterhealthmax = 45
+    monsterattackmin = 15
+    monsterattackmax = 25
+    #making each minimum and maximum so it can change with the diffuclties 
+    if x == "change difficulty hard":
+        runningchanceodds =75
+        monsterhealthmin = 27
+        monsterattackmin = 23
+        monsterattackmax = 35
+        monsterhealthmax = 57
+        #before I only raised the maximum but due to how maths works theree is still high odds to get low numbers especially when picking from 1-55 for example
+    if x == "change difficulty extra hard":
+        runningchanceodds=100
+        monsterhealthmin = 37
+        monsterhealthmax = 75
+        monsterattackmin = 35
+        monsterattackmax = 45
     if x == "fight":
     #normal monster list above ^^^
         randomnumformonster=random.randint(0,9)
         #have a random mosnter chosen
         current_monster = monster_list[randomnumformonster]
         #This searches the list for the number of the mo0nster
-        monsterhealth = random.randint(1,45)
+        monsterhealth = random.randint(monsterhealthmin,monsterhealthmax)
+        #apply the variables given from the difficulties chosen above, for example on normal mode it will be 1,45 above 
         #chooses a random number for their health and attack
-        monsterattack = random.randint(5,25)
+        monsterattack = random.randint(monsterattackmin,monsterattackmax)
+        #same thing that I explained above on the health mode, for example here on normal mode it will be 15,25 above.
+        # before it was hardcoded, used variables to have difficulties changed easier
         thismonster=[f"{current_monster}",f"{monsterhealth}", f"{monsterattack}"]
         # 0 should bring the monster name 
         # 1 should bring health 
@@ -71,7 +95,9 @@ def fightingloop(g):
         playerdata=playerstats("show stats")
         monsterdata=monster("fight")
         #tell them what they are getting into 
+        global inventory
         print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
+        print(f"Your current inventory is {inventory}")
         print(f"The monster you have encountered is a {monsterdata[0]} \n it's stats are the following Health:{monsterdata[1]}, Attack power: {monsterdata[2]}")
         #ask them if they would want to try to run
         fightorrunmonster=input("Would you like to fight (1) or run(2)? ")
@@ -79,9 +105,10 @@ def fightingloop(g):
             fightorrunmonster="1"
         if fightorrunmonster == "2":
             runningchance=int(playerdata[2])
-
+            global runningchanceodds
+            #print(runningchanceodds)
             yeschance=float(runningchance)
-            runningchance=runningchance/50
+            runningchance=runningchance/runningchanceodds
             yesornorun=['yes','no']
             yeschance=1-runningchance
             yeschance=float(yeschance)
@@ -130,8 +157,11 @@ def fightingloop(g):
 
                 
                 print(f"Your health is {playerhealth}, the {monstername} currently has {monsterhealth} health points and does {monsterattack} damage.\n")
+                print(f"Your current inventory is {inventory}")
                 #letting them know whats going to happen
-                fightorheal=input(f"Would you like to heal for 5 hp (capping at 100) (1) or attack the {monstername} for {playerattack} (2)")
+                fightorheal=input(f"Would you like to heal for 5 hp (capping at 100) (1) or attack the {monstername} for {playerattack} (2) or use an item in your inventory (3)")
+                if fightorheal != "1" and fightorheal !="2" and fightorheal !="3":
+                    fightorheal="1"
                 #ask them what they would like to do 
                 if fightorheal == "1":
                     if playerhealth != 100:
@@ -151,6 +181,33 @@ def fightingloop(g):
                         break
                     print(f"You attack the {monstername} for {playerattack}, the {monstername}'s health is now {monsterhealth}")   
                     #let them know exactly what happened 
+                if fightorheal == "3":
+                    print(f"Your inventory is {inventory}")
+                    inventoryitemchoice= input("Which item from your inventory would you like to choose, respond with (1 for the first item and so on and so on).      ")
+                    inventoryitemchoice=int(inventoryitemchoice)
+                    inventoryitemchoice = inventoryitemchoice - 1 
+                    try:
+                        actualinventoryitem=inventory[inventoryitemchoice]
+                    
+                    except IndexError:
+                        print("There is no item in this slot, your turn will be skipped!")
+                        continue
+                    if actualinventoryitem == "Max Health Potion":
+                        playerhealth = 100
+                        print(f"Your current health is now {playerhealth}")
+                        inventory.pop(inventoryitemchoice)
+                    if actualinventoryitem == "Strength potion":
+                        playerattack = playerattack + 5
+                        print(f"Your attack power is now {playerattack}, this is only for this fight")
+                        inventory.pop(inventoryitemchoice)
+                    if actualinventoryitem == "Monster Weakness Potion":
+                        monsterattack = monsterattack - (monsterattack * 0.3)
+                        print(f"The monster's attack damage is now {monsterattack}")
+                        inventory.pop(inventoryitemchoice)
+                    if actualinventoryitem == "Monster Instant Damaege":
+                        monsterhealth = monsterhealth - 25
+                        print(f"The monster's health is now {monsterhealth}")
+                        inventory.pop(inventoryitemchoice)
                 playerhealth = playerhealth - monsterattack
                 print(f"The {monstername} attacks you, your health is now {playerhealth}.")
             print(f"You have defeated the {monstername}, Nice job!")
@@ -167,22 +224,33 @@ def fightingloop(g):
                 playerstats("show stats")
                 print(f"Your 5 points toward attack have been added.")
             print("Your health will recover by the next fight!")
+            print("A random item has also been added to your inventory!")
+            rewardtoaddtoinventory = ["Strength potion", "Max Health Potion", "Monster Weakness Potion", "Monster Instant Damage"]
+            rewardtogive=random.choice(rewardtoaddtoinventory)
+            inventory.append(f"{rewardtogive}")
+            
             #add their stats and level them up after each level
 
 
 
 def endlessfighting():
-    whatdifficulty = input("What difficulty would you like, normal (1) or hard (2)")
-    if whatdifficulty != "2" and whatdifficulty != "2":
+    whatdifficulty = input("What difficulty would you like, normal (1) or hard (2) or extra hard (3)")
+    if whatdifficulty != "2" and whatdifficulty != "2" and whatdifficulty != "3":
         whatdifficulty = "1"
     if whatdifficulty == "1":
         print("")
+        #do nothing because normal is already applied by default
     if whatdifficulty == "2":
-        #finishh this and make it work
+        monster("change difficulty hard")
+        #change the monsters stats to harder modes
+    if whatdifficulty == "3":
+        monster('change difficulty extra hard')
+        #change the monsters stats to an even harder mode
+        
     endlessfighting = True
     while endlessfighting == True:
         fightingloop("start fight")
-            
+            #start a fight with an infinite loop that will continue forever
 
 
     

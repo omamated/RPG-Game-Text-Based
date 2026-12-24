@@ -5,8 +5,11 @@ I made this mainly for fun and to test my abilities in python with a game.
 It has a endless mode that you can play after you beat the story or you can play it straight away.
 The endless mode goes on and on where you keep fighting enemies.
 ## How to Play!
-I used pyinstaller to make the game a .exe. I had a lot of trouble trying to make the .exe work due to the music module I worked but the pyinstaller docs were very useful[.
-https://github.com/omamated/RPG-Game-Text-Based/releases/tag/V1]([url](https://github.com/omamated/RPG-Game-Text-Based/releases/tag/V1))
+I used pyinstaller to make the game a .exe. I had a lot of trouble trying to make the .exe work due to the music module I worked but the pyinstaller docs were very useful
+
+[https://github.com/omamated/RPG-Game-Text-Based/releases/tag/V1]([url](https://github.com/omamated/RPG-Game-Text-Based/releases/tag/V1))
+
+
 Go to this link and download the zip, unzip it and run main.exe .
 ## Screenshots
 

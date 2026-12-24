@@ -26,6 +26,8 @@ agility = 15
 
 
 monstersbeat = 0
+level = 1 
+
 
 runningchanceodds = 50
 #base stats
@@ -47,6 +49,12 @@ def playerstats(s):
     if s == "addtoattack":
          attack = attack + 5
          #if they put their points into attack
+    if s == "level up":
+        #made specific function call for leveling
+        agility =  agility + 2
+        # every level their agility will increase by 2 
+        attack = attack + 2 
+        #their attack value will also increase by 2 points 
 
 def monster(x):
     global runningchanceodds
@@ -100,6 +108,7 @@ def fightingloop(g):
         #tell them what they are getting into 
         global inventory
         global monstersbeat
+        global level 
         print(f"Your stats are the following\n Health: {playerdata[0]}, Attack: {playerdata[1]}, Agility: {playerdata[2]}")
         print(f"Your current inventory is {inventory}")
         print(f"You have beat {monstersbeat} monsters")
@@ -158,7 +167,7 @@ def fightingloop(g):
                     print(f"You have died while fighting against the {monstername}\n")
                     #what happens if they get to 0 or negative health
                     print("GAME OVER, Consider playing again!")
-                    print(f"You beat {monstersbeat}")
+                    print(f"You beat {monstersbeat} monsters ")
                     exit()
 
                 
@@ -241,15 +250,26 @@ def fightingloop(g):
             print("Your health will recover by the next fight!")
             #it will heal as I set heaalth =100 in the begginining and in fighting loop we set the variable to another name to have a temporary for while we fight
             #This is also why we have to call the functions to add to the variables as every variable is not global, it is also easier and organizaed thsi way
-            print("A random item has also been added to your inventory!")
-            #give them an item for beating a boss --- should change this so they get it ever level instead because then they will have too many items 
-            rewardtoaddtoinventory = ["Strength potion", "Max Health Potion", "Monster Weakness Potion", "Monster Instant Damage"]
-            #give them a random potion and add it to their inventory list viz append() like I said earlier
-            rewardtogive=random.choice(rewardtoaddtoinventory)
-            inventory.append(f"{rewardtogive}")
 
             if monstersbeat == 100:
-                print("You beat a 100 monsters wow!")
+                print("You beat 100 monsters wow!")
+                #just something fun I decided to put here 
+            if monstersbeat % 5 == 0:
+                #percentage checks if the remainder is 0 so that we can see what it would be, this will make it so it only activated every 5 levels 5,10,15,20,etc
+                level = level + 1
+                # increase their level by one as they have beat 5 monsters
+                print(f"You have leveled up, your current level is {level}")
+                #let them know tjhey have leveled up, I also need to explain how leeling works in the beggining when I explain the other stuff
+                print("You have gained +2 attack and agility!")
+                playerstats("level up")
+                #run levevel up in the playerstats function 
+                print("A random item has also been added to your inventory!")
+                #give them an item for beating a boss --- should change this to every level so they get it ever level instead because then they will have too many items  (DONE)
+                rewardtoaddtoinventory = ["Strength potion", "Max Health Potion", "Monster Weakness Potion", "Monster Instant Damage"]
+                #give them a random potion and add it to their inventory list viz append() like I said earlier
+                rewardtogive=random.choice(rewardtoaddtoinventory)
+                inventory.append(f"{rewardtogive}")
+
             #add their stats and level them up after each level
 
 
@@ -279,6 +299,8 @@ def endlessfighting():
 
 print("Welcome to My text-based RPG game!\n")
 print("The game will be played via choices (1) or (2) after a question you must write 1 or 2 anything else will take you through choice one\n")
+print(f"There are also levels, you grow one level once you beat 5 bosses there are also some perks from leveling.")
+print(f"You also have an inventory!")
 musicornah = input("Would you like to have music off (1) or on (2), (it is on by default, music by massobeats - lush)")
 if musicornah != "1" and musicornah != "2":
     musicornah="1"
@@ -454,6 +476,11 @@ if embassyorboat =="1":
     print("Game Over!")
     exit()
 if embassyorboat == "2":
+    print("There is one last monster blocking your path to the boat!")
+    monster("change difficulty extra hard")
+    fightingloop("start fight")
+    #start a fight
+    #make the monster extra hard mode as this is the final boss before they finish the game 
     print("You run after the boat yelling at the boat")
     print("The boat slows down and you are just barely able to get on. ")
     print("You are skeptical of the boat, not sure if you are on a trafficking boat or a boat with genuine individuals.")
@@ -462,6 +489,7 @@ if embassyorboat == "2":
     print("You now must find an embsasy in India!")
     print("There appears to not be any monsters in India")
     print("After a decent time of looking around and talking, you run into the police who help guide you to your embassy")
+    print("You are now returned to your beloved relatives and friends.")
     print("You have completed the game!")
 
 #just some story mode stuff above and some key decisions as they will decide what to do 
